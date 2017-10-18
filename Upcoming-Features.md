@@ -99,7 +99,7 @@ Example:
 @HttpUnitTest("params 0 int(0,1000); params 1 string(\"message\");") bool validateData()
 {
     auto param0 = view.route.get!int(0);
-    auto param1 = view.route.get!string(0);
+    auto param1 = view.route.get!string(1);
 
     return (param0 >= 0 && param0 <= 1000) && (param1 == "message");
 }
