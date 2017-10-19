@@ -1,6 +1,6 @@
 Here is a tutorial on how to use controllers and route mapping.
 
-This example focuses mostly on controllers for websites, however using them for webapis are pretty much the same, except for no view support.
+This example focuses mostly on controllers for webservers, however using them for webapis are pretty much the same, except for no view support.
 
 ## 1. Setting up a controller
 
