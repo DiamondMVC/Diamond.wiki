@@ -7,14 +7,6 @@ This example focuses mostly on controllers for webservers, however using them fo
 Controllers are simply classes that inherit from the *Controller* class. To create a controller, one must create a new class that inherits from that. For websites you must specify a generic type for views.
 
 ```
-final class MyController(TView) : Controller!(TView,MyController!TView)
-{
-}
-```
-
-Using 2.1.0
-
-```
 final class MyController(TView) : Controller!TView
 {
 }
