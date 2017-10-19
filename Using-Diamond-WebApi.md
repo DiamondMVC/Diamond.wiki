@@ -261,4 +261,4 @@ To compile the project simply use the following dub command
     dub build
 ```
 
-For more information about controllers view: https://github.com/bausshf/Diamond/wiki/Controller-Tutorial
+For more information about controllers view: https://github.com/DiamondMVC/Diamond/wiki/Controller-Tutorial
