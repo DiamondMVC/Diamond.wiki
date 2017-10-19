@@ -5,7 +5,7 @@
 * Tutorials
 * Tons of example projects
 
-## Planned for v2.1.0
+## Planned for v2.2.0
 
 * @HttpAuthentication
   * Attribute for a controller to handle authentication.
@@ -25,7 +25,7 @@ class AdminAuth : IControllerAuth
 
 ...
 
-@HttpAuthentication(AdminAuth) final class AdminController : Controller!AdminController
+@HttpAuthentication(AdminAuth) final class AdminController : Controller
 {
    ...
 }
@@ -65,7 +65,7 @@ class DiamondHacker : IDiamondCompileTimeInteraction
 }
 ```
 
-## Planned for v2.2.0
+## Planned for v2.3.0
 
 * @HttpVersion
   * Attribute to declare a specific action available for a specific version only.
