@@ -142,7 +142,7 @@ module controllers.homecontroller;
 import diamond.controllers;
 
 /// The home controller.
-final class HomeController : Controller!HomeController
+final class HomeController : Controller
 {
   import vibe.d : HTTPServerRequest, HTTPServerResponse;
   import diamond.http : Route;
@@ -158,7 +158,7 @@ final class HomeController : Controller!HomeController
   */
   this(HTTPServerRequest request, HTTPServerResponse response, Route route)
   {
-    super(request,response,route,this);
+    super(request,response,route);
   }
 
   /// Route: / | /home
