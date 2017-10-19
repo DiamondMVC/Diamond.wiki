@@ -12,6 +12,14 @@ final class MyController(TView) : Controller!(TView,MyController!TView)
 }
 ```
 
+Using 2.1.0
+
+```
+final class MyController(TView) : Controller!TView
+{
+}
+```
+
 The entry route for a controller is always the view that it inherits. For webapis it's of course the name given to the controller. This means that controllers for websites are more dynamically, as they aren't defined by themselves, but by views, where as controllers for webapis are always stand-alone.
 
 ## 2. The constructor
@@ -23,8 +31,6 @@ The constructor for websites takes in a view, where the constructor for webapi t
 The constructor is called for every request and can be used to handle connections before actions.
 
 ## 3. Routing
-
-In the constructor you usually map actions.
 
 There are 3 types of actions that can be mapped to routes.
 
@@ -54,12 +60,14 @@ Note: Instead of using params, you can use query strings.
 
 *mapAction*  will map an action to a method and an action name.
 
+These functions are usually called in the constructor, however it's recommended to just use the attributes available for mapping. The examples below rely on the mapping attributes.
+
 Example implementation on a constructor
 
 ```
 this(TView view)
 {
-    super(view,this);
+    super(view);
 }
 ```
 
