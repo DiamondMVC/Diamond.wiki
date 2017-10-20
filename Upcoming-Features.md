@@ -5,6 +5,10 @@
 * Tutorials
 * Tons of example projects
 
+## Planned for v2.1.1
+
+* "Hacking" using extensions.
+
 ## Planned for v2.2.0
 
 * @HttpAuthentication
@@ -43,8 +47,6 @@ Example:
     return Status.success;
 }
 ```
-
-* "Hacking" using extensions.
 
 ## Planned for v2.3.0
 
