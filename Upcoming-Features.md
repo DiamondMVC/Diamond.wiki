@@ -44,26 +44,7 @@ Example:
 }
 ```
 
-* Compile-time hacking
-  * The ability to interact with the Diamond template engine during compile-time, so you can do things like introducing custom grammar etc.
-  * This should also be able to parse parts into custom pieces of code etc.
-
-Example:
-
-```
-class DiamondHacker : IDiamondCompileTimeInteraction
-{
-    Grammar[] addGrammar()
-    {
-        ...
-    }
-
-    string parsePart(Part part, out bool parsed)
-    {
-        ...
-    }
-}
-```
+* "Hacking" using extensions.
 
 ## Planned for v2.3.0
 
