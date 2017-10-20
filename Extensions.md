@@ -39,6 +39,15 @@ An extension that runs during the start-up of a Diamond project. These extension
 
 To implement an extension for *ApplicationStart* the extension module must implement a public function called *onApplicationStart* that takes no parameters.
 
+The extension must implement the following function:
+
+```
+void onApplicationStart()
+{
+    ...
+}
+```
+
 Example:
 
 ```
@@ -57,4 +66,128 @@ And in *extensions.config*
 ApplicationStart|appstarttest|testextensions.appstarttest
 ```
 
---- More information about extension types coming soon ---
+### CustomGrammar
+
+A custom grammar extension can be used to add custom grammars to Diamond.
+
+The extension must implement the following function:
+
+```
+Grammar[char] createGrammars()
+{
+    ...
+}
+```
+
+### PartParser
+
+A part parser extension can be used to parse view parts.
+
+The extension must implement the following function:
+
+```
+void parsePart(
+  Part part,
+  string viewName,
+  ref string viewClassMembersGeneration,
+  ref string viewConstructorGeneration,
+  ref string viewModelGenerateGeneration,
+  ref string viewCodeGeneration
+)
+{
+    ...
+}
+```
+
+### ViewExtension
+
+View extensions can be used to extend the general view class.
+
+The extension must implement the following mixin template:
+
+```
+mixin template extension()
+{
+    ....
+}
+```
+
+### ControllerExtension
+
+Controller extensions can be used to extend the general controller class.
+
+The extension must implement the following mixin template:
+
+```
+mixin template extensions()
+{
+    ...
+}
+```
+
+### HttpSettings
+
+Http settings extensions can be used to extend the initial settings for Diamond.
+
+The extension must implement the following function:
+
+```
+void handleSettings(HTTPServerSettings settings)
+{
+    ...
+}
+
+or
+
+void handleSettings(ref HTTPServerSettings settings)
+{
+    ...
+}
+```
+
+### HttpRequest
+
+Http request extensions can be used to handle requests.
+
+Essentially the extension is equivalent to the function used in web settings for "onBeforeRequest".
+
+The extension must implement the following function:
+
+```
+bool handleRequest(HTTPServerRequest request, HTTPServerResponse response)
+{
+    ...
+}
+```
+
+*Note: if the function returns true the request will be handled as normal.*
+
+### HandleError
+
+Handle error extensions can be used to handle errors when encountered.
+
+The extension must implement the following function:
+
+```
+bool handleError(HTTPServerRequest request, HTTPServerResponse response, HTTPServerErrorInfo error)
+{
+    ...
+}
+```
+
+*Note: If the function returns true the error will be handled normally.*
+
+### StaticFiles
+
+Static file extensions can be used to handle static file requests.
+
+The extension must implement the following function:
+
+```
+bool handleStaticFile(HTTPServerRequest request, HTTPServerResponse response)
+{
+    ...
+}
+```
+
+*Note: If the function returns true the static file request will be handled normally.*
