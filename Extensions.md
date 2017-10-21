@@ -149,7 +149,7 @@ void handleSettings(ref HTTPServerSettings settings)
 
 Http request extensions can be used to handle requests.
 
-Essentially the extension is equivalent to the function used in web settings for "onBeforeRequest".
+Essentially the extension is equivalent to the function used in web settings for "onBeforeRequest", except for that "onBeforeRequest" will respond with *badRequest* when returning false.
 
 The extension must implement the following function:
 
