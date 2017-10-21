@@ -22,6 +22,11 @@
   * Will set root routes on the controller. This is useful to allow multiple routes accessing the same controller.
   * This is possible with Web-servers already by using same controller for different views, which is why web-apis just need it.
 
+* Allow views to specify if their controller should use the base-view class. Allowing the controller to use multiple views for its actions.
+* Move view's layout into a property so it can be changed anywhere at anytime.
+
+## Planned for v2.4.0
+
 * @HttpVersion
   * Attribute to declare a specific action available for a specific version only.
   * Requires to be compiled with version *Diamond_Version*
