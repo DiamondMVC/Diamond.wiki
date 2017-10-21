@@ -74,4 +74,35 @@ final class TestAuth : IControllerAuth
 }
 ```
 
-To use authentication for a controller ...
+To use authentication for a controller, the controller must have the attribute *@HttpAuthentication* which takes a single value as the name of the class that is to be used for authentication. The class name given must be the one that implements *IControllerAuth*.
+
+```
+@HttpAuthentication(TestAuth.stringof) final class HomeController(TView) : Controller!TView
+{
+    ...
+}
+```
+
+Authentication will be enabled for all mapped actions within the controller, including the default action.
+
+However authentication can easily be disabled for specific actions (Including the default action.) using the attribute *@HttpDisableAuth*
+
+```
+  /// Can be accessed without authentication
+  @HttpDisableAuth @HttpDefault Status home()
+  {
+    return Status.success;
+  }
+
+  /// Must be authenticated to access this
+  @HttpAction(HTTPMethod.GET) Status test()
+  {
+    return jsonString(q{{ "success": true }});
+  }
+
+  /// Can be accessed without authentication
+  @HttpDisableAuth @HttpAction(HTTPMethod.GET) Status test2()
+  {
+    return jsonString(q{{ "success": true }});
+  }
+```
