@@ -18,6 +18,10 @@
     * The argument after books can be of any type.
     * This would allow things like */books/bookname* or */books/11234* where 11234 would be the id of the book.
 
+* @HttpRoutes (Available for Web-apis only)
+  * Will set root routes on the controller. This is useful to allow multiple routes accessing the same controller.
+  * This is possible with Web-servers already by using same controller for different views, which is why web-apis just need it.
+
 * @HttpVersion
   * Attribute to declare a specific action available for a specific version only.
   * Requires to be compiled with version *Diamond_Version*
