@@ -100,3 +100,7 @@ Example:
     ...
 }
 ```
+
+## Planned for v2.5.0
+
+* Localization build-in
