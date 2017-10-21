@@ -5,45 +5,6 @@
 * Tutorials
 * Tons of example projects
 
-## Planned for v2.2.0
-
-* @HttpAuthentication
-  * Attribute for a controller to handle authentication.
-  * The attribute will be specified with a class that must implement the IControllerAuth interface.
-
-Example:
-
-```
-class AdminAuth : IControllerAuth
-{
-    bool isAuthenticated(HTTPServerRequest request)
-    {
-        // TODO: validate whether the request has been authenticated or not ...
-        return true;
-    }
-}
-
-...
-
-@HttpAuthentication(AdminAuth.stringof) final class AdminController : Controller
-{
-   ...
-}
-```
-
-* @HttpDisableAuth
-  * Attribute to disable authentication for a specific controller action.
-  * This is necessary, because @HttpAuthentication will trigger authentication for all actions within the controller.
-
-Example:
-
-```
-@HttpDisableAuth @HttpDefault Status admin()
-{
-    return Status.success;
-}
-```
-
 ## Planned for v2.3.0
 
 * @HttpVersion
