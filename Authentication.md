@@ -58,9 +58,11 @@ final class TestAuth : IControllerAuth
   final:
   AuthStatus isAuthenticated(HTTPServerRequest request)
   {
+    import myapp.cookies : hasLoginCookie;
+
     return new AuthStatus(
         request,
-        request.query["username"] == "test" && request.query["password"] == "1234",
+        hasLoginCookie(request),
         "Invalid username or password."
     );
   }
