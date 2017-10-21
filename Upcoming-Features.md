@@ -69,18 +69,39 @@ Example:
 
 * @HttpUnitTest
   * Attribute to declare an action as a unittest.
+
+* @HttpUnitTestTrigger
+  * Attribute to declare a function as an unittest trigger.
+  * Unittest triggeres are used to trigger requests towards unittests.
   * When compiling with version *Diamond_UnitTest* all unittest functions will be automatically invoked by requests.
-  * The attribute takes values that can be used to indicate how the request is processed, what data is send etc.
 
 Example:
 
 ```
-@HttpUnitTest("params 0 int(0,1000); params 1 string(\"message\");") bool validateData()
+@HttpUnitTest(HTTPMethod.GET) bool validateData()
 {
     auto param0 = view.route.get!int(0);
     auto param1 = view.route.get!string(1);
 
     return (param0 >= 0 && param0 <= 1000) && (param1 == "message");
+}
+
+@HttpUnitTestTrigger UnitTestRequest shouldPass()
+{
+    auto request = new UnitTestRequest("/tests/validateData");
+    request.params = [100, "message"];
+    request.expectation = UnitTestExpectation.pass;
+
+    return request;
+}
+
+@HttpUnitTestTrigger UnitTestRequest shouldFail()
+{
+    auto request = new UnitTestRequest("/tests/validateData");
+    request.params = [1001, "notMessage"];
+    request.expectation = UnitTestExpectation.fail;
+
+    return request;
 }
 ```
 
