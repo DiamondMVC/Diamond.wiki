@@ -25,6 +25,12 @@
 * Allow views to specify if their controller should use the base-view class. Allowing the controller to use multiple views for its actions.
 * Move view's layout into a property so it can be changed anywhere at anytime.
 
+* Caching
+  * Should be cached per session
+  * Caching is enabled at view-level by the metadata which you can specify if caching is enabled and how long its cached.
+  * Caching should be stored raw by default
+  * Mongodb should be implemented as an extension that can be used for caching rather than the default raw caching.
+
 ## Planned for v2.4.0
 
 * @HttpVersion
@@ -102,5 +108,7 @@ Example:
 ```
 
 ## Planned for v2.5.0
+
+* Logging
 
 * Localization build-in
