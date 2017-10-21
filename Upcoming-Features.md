@@ -25,7 +25,7 @@ class AdminAuth : IControllerAuth
 
 ...
 
-@HttpAuthentication(AdminAuth) final class AdminController : Controller
+@HttpAuthentication(AdminAuth.stringof) final class AdminController : Controller
 {
    ...
 }
