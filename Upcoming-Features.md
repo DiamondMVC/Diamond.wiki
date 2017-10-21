@@ -112,3 +112,9 @@ Example:
 * Logging
 
 * Localization build-in
+
+## Planned for v2.6.0
+
+* Flash messages implemented as an extension to jsapi.
+* Example: *@:flashMessage(name, message, conditions ...);*
+  * *@:flashMessage("hello", "Hello World!", FlashCondition.showOnce);* -- will show a message once only.
