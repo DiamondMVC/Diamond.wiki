@@ -7,6 +7,17 @@
 
 ## Planned for v2.3.0
 
+* Support for wildcard routes with @HttpAction
+  * Right now it binds up on a specific actions.
+  * It should support wildcards like *\** and *{type}*
+  * They should optionally be named.
+  * Ex. */user/{uint:userid}/groups/{string:groupname}*
+    * userid must be of the type uint when passed
+    * groupname must be of the type string when passed
+  * Ex. */books/\**
+    * The argument after books can be of any type.
+    * This would allow things like */books/bookname* or */books/11234* where 11234 would be the id of the book.
+
 * @HttpVersion
   * Attribute to declare a specific action available for a specific version only.
   * Requires to be compiled with version *Diamond_Version*
