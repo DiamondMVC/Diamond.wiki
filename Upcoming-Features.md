@@ -121,3 +121,5 @@ Example:
 
 * ACL
   * Should be implemented in a similar manner to authentication, but should have possibility for roles etc.
+
+* Security measures such as secure authentication, cryptography, CSRF protection etc.
