@@ -28,31 +28,8 @@
 * Caching
   * Should be cached per session
   * Caching is enabled at view-level by the metadata which you can specify if caching is enabled and how long its cached.
-  * Caching should be stored raw by default
-  * Mongodb should be implemented as an extension that can be used for caching rather than the default raw caching.
-
-## Planned for v2.4.0
-
-* @HttpVersion
-  * Attribute to declare a specific action available for a specific version only.
-  * Requires to be compiled with version *Diamond_Version*
-  * Routes when using version is as following: {route}/{version}/{action}/{params...} instead of {route}/{action}/{params...}
-
-Example:
-
-```
-/// Route: {x}/v1/login
-@HttpVersion("v1") @HttpAction(HTTPMethod.GET, "login") Status legacyLogin()
-{
-    ...
-}
-
-/// Route: {x}/v2/login
-@HttpVersion("v2") @HttpAction(HTTPMethod.GET) Status login()
-{
-    ...
-}
-```
+  * Caching should be stored raw by default (later on mongodb caching should be supported.)
+  * Caching also has to be enabled within the web.json file
 
 * @HttpUnitTest
   * Attribute to declare an action as a unittest.
@@ -107,19 +84,44 @@ Example:
 }
 ```
 
-## Planned for v2.5.0
+## Planned for v2.4.0
 
 * Logging
 
-* Localization build-in
-
-## Planned for v2.6.0
-
 * Flash messages implemented as an extension to jsapi.
-* Example: *@:flashMessage(name, message, conditions ...);*
-  * *@:flashMessage("hello", "Hello World!", FlashCondition.showOnce);* -- will show a message once only.
+  * Example: *@:flashMessage(name, message, conditions ...);*
+    * *@:flashMessage("hello", "Hello World!", FlashCondition.showOnce);* -- will show a message once only.
 
 * ACL
   * Should be implemented in a similar manner to authentication, but should have possibility for roles etc.
 
-* Security measures such as secure authentication, cryptography, CSRF protection etc.
+* Security measures such as secure authentication, CSRF protection etc.
+
+## Planned for v2.5.0
+
+* @HttpVersion
+  * Attribute to declare a specific action available for a specific version only.
+  * Requires to be compiled with version *Diamond_Version*
+  * Routes when using version is as following: {route}/{version}/{action}/{params...} instead of {route}/{action}/{params...}
+
+Example:
+
+```
+/// Route: {x}/v1/login
+@HttpVersion("v1") @HttpAction(HTTPMethod.GET, "login") Status legacyLogin()
+{
+    ...
+}
+
+/// Route: {x}/v2/login
+@HttpVersion("v2") @HttpAction(HTTPMethod.GET) Status login()
+{
+    ...
+}
+```
+
+## Planned for v2.6.0
+
+* Localization build-in
+
+* Mongodb caching should be implemented as an extension that can be used for caching rather than the default raw caching.
