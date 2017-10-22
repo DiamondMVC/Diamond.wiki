@@ -6,6 +6,10 @@
 * Tons of example projects
 
 ## Planned for v2.3.0
+* ACL
+  * Should be implemented in a similar manner to authentication, but should have possibility for roles etc.
+
+* Security measures such as secure authentication, CSRF protection etc.
 
 * Support for wildcard routes with @HttpAction
   * Right now it binds up on a specific actions.
@@ -91,11 +95,6 @@ Example:
 * Flash messages implemented as an extension to jsapi.
   * Example: *@:flashMessage(name, message, conditions ...);*
     * *@:flashMessage("hello", "Hello World!", FlashCondition.showOnce);* -- will show a message once only.
-
-* ACL
-  * Should be implemented in a similar manner to authentication, but should have possibility for roles etc.
-
-* Security measures such as secure authentication, CSRF protection etc.
 
 ## Planned for v2.5.0
 
