@@ -118,3 +118,6 @@ Example:
 * Flash messages implemented as an extension to jsapi.
 * Example: *@:flashMessage(name, message, conditions ...);*
   * *@:flashMessage("hello", "Hello World!", FlashCondition.showOnce);* -- will show a message once only.
+
+* ACL
+  * Should be implemented in a similar manner to authentication, but should have possibility for roles etc.
