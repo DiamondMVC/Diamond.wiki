@@ -131,7 +131,8 @@ Explanations of them are right below.
 # config/views.config
 
 ```
-test|test.dd
+layout|layout.dd
+home|home.dd
 ```
 
 Views should be separated per line with the following format:
