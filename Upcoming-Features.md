@@ -6,7 +6,7 @@
 * Tons of example projects
 
 ## Planned for v2.3.0
-* ACL
+* ACL **(Has been implemented)**
   * Should be implemented in a similar manner to authentication, but should have possibility for roles etc.
 
 * Security measures such as secure authentication, CSRF protection etc.
