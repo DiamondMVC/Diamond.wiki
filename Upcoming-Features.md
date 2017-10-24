@@ -22,8 +22,9 @@
     * The argument after books can be of any type.
     * This would allow things like */books/bookname* or */books/11234* where 11234 would be the id of the book.
   * Types:
-    * {number} - A non-negative number
-    * {-number} - A number that allows negative numbers.
+    * {unsigned} - An unsigned number.
+    * {signed} - A signed number.
+    * {bool} - A boolean.
     * {string} - A string.
   * <> Can be used in the first entry of the route to use the name of the function as route-action.
 
