@@ -6,10 +6,10 @@
 * Tons of example projects
 
 ## Planned for v2.3.0
-* ACL **(Has been implemented)**
+* ACL **(Has been implemented)** -- Available from v2.2.2
   * Should be implemented in a similar manner to authentication, but should have possibility for roles etc.
 
-* Security measures such as secure authentication, CSRF protection etc.
+* Security measures such as secure authentication, CSRF protection etc. **(Has been implemented)** -- Available from v2.2.3
 
 * Support for wildcard routes with @HttpAction
   * Right now it binds up on a specific actions.
