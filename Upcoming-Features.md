@@ -15,12 +15,17 @@
   * Right now it binds up on a specific actions.
   * It should support wildcards like *\** and *{type}*
   * They should optionally be named.
-  * Ex. */user/{uint:userid}/groups/{string:groupname}*
-    * userid must be of the type uint when passed
+  * Ex. */user/{unsigned:userid}/groups/{string:groupname}*
+    * userid must be of an unsigned type when passed
     * groupname must be of the type string when passed
   * Ex. */books/\**
     * The argument after books can be of any type.
     * This would allow things like */books/bookname* or */books/11234* where 11234 would be the id of the book.
+  * Types:
+    * {number} - A non-negative number
+    * {-number} - A number that allows negative numbers.
+    * {string} - A string.
+  * <> Can be used in the first entry of the route to use the name of the function as route-action.
 
 * @HttpRoutes (Available for Web-apis only)
   * Will set root routes on the controller. This is useful to allow multiple routes accessing the same controller.
