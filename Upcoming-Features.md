@@ -11,7 +11,7 @@
 
 * Security measures such as secure authentication, CSRF protection etc. **(Has been implemented)** -- Available from v2.2.3
 
-* Support for wildcard routes with @HttpAction
+* Support for wildcard routes with @HttpAction **(Has been implemented)** -- Available from v2.2.4
   * Right now it binds up on a specific actions.
   * It should support wildcards like *\** and *{type}*
   * They should optionally be named.
