@@ -43,6 +43,8 @@
   * Caching should be stored raw by default (later on mongodb caching should be supported.)
   * Caching also has to be enabled within the web.json file
 
+* Global IP restriction, specified in the web configuration field "globalRestrictedIPs".
+
 * @HttpRestricted
   * Will restrict the action to the specifed addresses in the web configuration field "restrictedIPs"
   * This is useful to make actions available only in specific server environments
