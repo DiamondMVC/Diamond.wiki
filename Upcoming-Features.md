@@ -29,11 +29,12 @@
   * <> Can be used in the first entry of the route to use the name of the function as route-action.
     * */<>/{uint}/groups/{string:groupname}*
 
-* @HttpRoutes (Available for Web-apis only)
+* @HttpRoutes (Available for Web-apis only) **(Has been implemented)** -- Available from v2.2.5
   * Will set root routes on the controller. This is useful to allow multiple routes accessing the same controller.
   * This is possible with Web-servers already by using same controller for different views, which is why web-apis just need it.
 
-* Allow views to specify if their controller should use the base-view class. Allowing the controller to use multiple views for its actions.
+* Allow views to specify if their controller should use the base-view class. Allowing the controller to use multiple views for its actions. **(Has been implemented)** -- Available from v2.2.5
+
 * Move view's layout into a property so it can be changed anywhere at anytime.
 
 * Caching
