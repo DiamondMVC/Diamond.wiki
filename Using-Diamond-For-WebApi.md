@@ -41,7 +41,7 @@ Explanations of them are right below.
     "homepage": "https://github.com/DiamondMVC/Diamond-Template-WebApi",
     "dependencies": {
         "vibe-d": "~>0.8.1",
-        "diamond": "~>2.0.1"
+        "diamond": "~>2.4.0"
     },
     "versions": ["VibeDefaultMain", "Diamond_Debug", "Diamond_WebApi"],
     "sourcePaths": ["core", "models", "controllers"],
@@ -193,7 +193,7 @@ class DiamondWebSettings : WebSettings
   }
 
   public:
-  void onApplicationStart()
+  override void onApplicationStart()
   {
   }
 
