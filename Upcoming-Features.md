@@ -15,8 +15,8 @@
   * Right now it binds up on a specific actions.
   * It should support wildcards like *\** and *{type}*
   * They should optionally be named.
-  * Ex. */user/{unsigned:userid}/groups/{string:groupname}*
-    * userid must be of an unsigned type when passed
+  * Ex. */user/{uint}/groups/{string:groupname}*
+    * userid must be of an unsigned 32 bit integer when passed
     * groupname must be of the type string when passed
   * Ex. */books/\**
     * The argument after books can be of any type.
@@ -27,6 +27,7 @@
     * {bool} - A boolean.
     * {string} - A string.
   * <> Can be used in the first entry of the route to use the name of the function as route-action.
+    * */<>/{uint}/groups/{string:groupname}*
 
 * @HttpRoutes (Available for Web-apis only)
   * Will set root routes on the controller. This is useful to allow multiple routes accessing the same controller.
