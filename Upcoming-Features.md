@@ -43,6 +43,23 @@
   * Caching should be stored raw by default (later on mongodb caching should be supported.)
   * Caching also has to be enabled within the web.json file
 
+* @HttpRestricted
+  * Will restrict the action to the specifed addresses in the web configuration field "restrictedIPs"
+  * This is useful to make actions available only in specific server environments
+  * Note: views will have a "restricted" field in the metadata which takes a boolean value.
+    * This field indicates whether the view is only available for the specific addresses.
+
+Example:
+
+```
+@HttpRestricted @HttpAction(HTTPMethod.GET) Status admin()
+{
+    ...
+}
+```
+
+## Planned for v2.4.0
+
 * @HttpUnitTest
   * Attribute to declare an action as a unittest.
 
@@ -80,23 +97,6 @@ Example:
     return request;
 }
 ```
-
-* @HttpRestricted
-  * Will restrict the action to the specifed addresses in the web configuration field "restrictedIPs"
-  * This is useful to make actions available only in specific server environments
-  * Note: views will have a "restricted" field in the metadata which takes a boolean value.
-    * This field indicates whether the view is only available for the specific addresses.
-
-Example:
-
-```
-@HttpRestricted @HttpAction(HTTPMethod.GET) Status admin()
-{
-    ...
-}
-```
-
-## Planned for v2.4.0
 
 * Logging
 
