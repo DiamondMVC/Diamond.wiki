@@ -130,4 +130,50 @@ Status someCall()
 }
 ```
 
+## Special Routes
+
+Diamond supports a special route syntax for http actions, which is useful to create RESTful web applications.
+
+If the first entry is *\<>* then it will use the function name as the action name, otherwise the first entry specified is the action name.
+
+To create an entry with a specific type you must write *{type}* and to get the entry a specific name you must write *{type:name}*.
+
+The route also supports wildcards which will accept anything. Wildcards are specified with *\**
+
+### Example routes:
+
+```
+@HttpAction(HTTPMethod.GET, "/product/{uint:productId}/") Status getProduct()
+{
+    auto productId = get!uint("productId");
+    auto product = getProductFromDatabase(productId);
+
+    return json(product);
+}
+```
+
+```
+@HttpAction(HTTPMethod.PUT, "/product/{uint:productId}/") Status insertOrUpdateProduct()
+{
+    auto productId = get!uint("productId"); // If the id is 0 then we'll insert, else we'll update.
+
+    insertProductToDatabase(productId, view.httpRequest.json); // Normally you'll want to deserialize the json
+
+    return jsonString(q{{ "success": true }});
+}
+```
+
+```
+@HttpAction(HTTPMethod.DELETE, "/product/{uint:productId}/") Status deleteProduct()
+{
+    auto productId = get!uint("productId");
+
+    deleteProductFromDatabase(productId);
+
+    return jsonString(q{{ "success": true }});
+}
+```
+
+***
+
 That's about it, how to create a controller.
