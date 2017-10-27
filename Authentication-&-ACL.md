@@ -239,6 +239,40 @@ string setToken(HTTPServerRequest request, HTTPServerResponse response)
 }
 ```
 
+To login you simply call the *login()* function and to logout you call the *logout()* function.
+
+Login:
+
+```
+long loginTimeInMinutes = 99999;
+auto userRole = getRole("user");
+
+login(view.httpRequest, view.httpResponse, loginTimeinMinutes, userRole);
+```
+
+Logout:
+
+```
+logout(view.httpRequest, view.httpResponse);
+```
+
+You don't need to worry about cookies, sessions etc. it's all done in the background by Diamond.
+
+When using ACL it's preferred to check if a user is logged in by checking their role.
+
+```
+auto userRole = getRole(view.httpRequest);
+
+if (userRole.name == "user")
+{
+    // Logged in as a user ...
+}
+else
+{
+    // Not logged in as a user ...
+}
+```
+
 ## Default Required Permissions
 
 You can change the default permissions for the http methods using *requirePermissionMethod()* and *unrequiredPermissionMethod()*
