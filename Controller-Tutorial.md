@@ -174,6 +174,12 @@ The route also supports wildcards which will accept anything. Wildcards are spec
 }
 ```
 
+There are two functions provided by the controller used to retrieve the passed data.
+
+*get(T)(string name);* -- Will get named values. Ex. in the examples above *productId* would be a named value.
+
+*get(T)(size_t index);* -- Will get values based on their index in the route. Ex. *productId* would have be at index *0*.
+
 ***
 
 That's about it, how to create a controller.
