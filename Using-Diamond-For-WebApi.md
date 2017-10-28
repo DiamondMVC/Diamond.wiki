@@ -41,7 +41,7 @@ Explanations of them are right below.
     "homepage": "https://github.com/DiamondMVC/Diamond-Template-WebApi",
     "dependencies": {
         "vibe-d": "~>0.8.1",
-        "diamond": "~>2.4.0"
+        "diamond": "~>2.3.1"
     },
     "versions": ["VibeDefaultMain", "Diamond_Debug", "Diamond_WebApi"],
     "sourcePaths": ["core", "models", "controllers"],
@@ -178,7 +178,7 @@ Controllers are automatically instantiated internally by Diamond.
 # core/websettings.d
 
 ```
-module core.websettings;
+module websettings;
 
 import diamond.core.websettings;
 
@@ -228,7 +228,7 @@ class DiamondWebSettings : WebSettings
   }
 }
 
-shared static this()
+void initializeWebSettings()
 {
   webSettings = new DiamondWebSettings;
 }
