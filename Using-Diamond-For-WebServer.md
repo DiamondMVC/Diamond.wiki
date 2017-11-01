@@ -230,11 +230,11 @@ class DiamondWebSettings : WebSettings
     response.bodyWriter.write(thrownError.toString());
   }
 
-  override void onNotFound(HttpClient client)
+  override void onNotFound(HTTPServerRequest request, HTTPServerResponse response)
   {
     import std.string : format;
 
-    client.responseStream.write(format("The path '%s' wasn't found.'", client.path));
+    response.bodyWriter.write(format("The path '%s' wasn't found.'", request.path));
   }
 
   override void onStaticFile(HttpClient client)
