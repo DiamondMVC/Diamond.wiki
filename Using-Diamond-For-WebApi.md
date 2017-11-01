@@ -41,7 +41,7 @@ Explanations of them are right below.
     "homepage": "https://github.com/DiamondMVC/Diamond-Template-WebApi",
     "dependencies": {
         "vibe-d": "~>0.8.1",
-        "diamond": "~>2.3.1"
+        "diamond": "~>2.4.2"
     },
     "versions": ["VibeDefaultMain", "Diamond_Debug", "Diamond_WebApi"],
     "sourcePaths": ["core", "models", "controllers"],
@@ -144,21 +144,16 @@ import diamond.controllers;
 /// The home controller.
 final class HomeController : Controller
 {
-  import vibe.d : HTTPServerRequest, HTTPServerResponse;
-  import diamond.http : Route;
-
   public:
   final:
   /**
   * Creates a new instance of the home controller.
   * Params:
-  *   request =  The request passed to the controller.
-  *   response = The response passed to the controller.
-  *   route =    The route passed to the controller.
+  *   client =  The client passed to the controller.
   */
-  this(HTTPServerRequest request, HTTPServerResponse response, Route route)
+  this(HttpClient client)
   {
-    super(request,response,route);
+    super(client);
   }
 
   /// Route: / | /home
@@ -186,6 +181,8 @@ class DiamondWebSettings : WebSettings
 {
   import vibe.d : HTTPServerRequest, HTTPServerResponse, HTTPServerErrorInfo;
 
+  import diamond.http;
+
   private:
   this()
   {
@@ -197,12 +194,12 @@ class DiamondWebSettings : WebSettings
   {
   }
 
-  override bool onBeforeRequest(HTTPServerRequest request, HTTPServerResponse response)
+  override bool onBeforeRequest(HttpClient client)
   {
     return true;
   }
 
-  override void onAfterRequest(HTTPServerRequest request, HTTPServerResponse response)
+  override void onAfterRequest(HttpClient client)
   {
 
   }
@@ -210,19 +207,17 @@ class DiamondWebSettings : WebSettings
   override void onHttpError(Throwable thrownError, HTTPServerRequest request,
     HTTPServerResponse response, HTTPServerErrorInfo error)
   {
-    import std.conv : to;
-
-    response.bodyWriter.write(to!string(thrownError));
+    response.bodyWriter.write(thrownError.toString());
   }
 
-  override void onNotFound(HTTPServerRequest request, HTTPServerResponse response)
+  override void onNotFound(HttpClient client)
   {
     import std.string : format;
 
-    response.bodyWriter.write(format("The path '%s' wasn't found.'", request.path));
+    response.bodyWriter.write(format("The path '%s' wasn't found.'", client.path));
   }
 
-  override void onStaticFile(HTTPServerRequest request, HTTPServerResponse response)
+  override void onStaticFile(HttpClient client)
   {
 
   }
