@@ -7,13 +7,10 @@ To use authentication you must have a class that implements *IControllerAuth* wh
 The class that implements the interface must be available from the *controllers* package, so make sure you import the module to it from there (Just like you would with controllers normally.)
 
 ```
-
 final class TestAuth : IControllerAuth
 {
-  import vibe.d : HTTPServerRequest;
-
   public:
-  AuthStatus isAuthenticated(HTTPServerRequest request)
+  AuthStatus isAuthenticated(HttpClient client)
   {
       ...
   }
@@ -25,7 +22,7 @@ final class TestAuth : IControllerAuth
 }
 ```
 
-### AuthStatus isAuthenticated(HTTPServerRequest request);
+### AuthStatus isAuthenticated(HttpClient client);
 
 This function is used to validate the authentication of a request.
 
@@ -34,7 +31,7 @@ This function is used to validate the authentication of a request.
 It takes the following parameters in its constructor:
 
 ```
-this(HTTPServerRequest request, bool authenticated, string message = null)
+this(HttpClient client, bool authenticated, string message = null)
 ```
 
 If there's no instance of *AuthStatus* returned or if *authenticated* is set to false then *authenticationFailed* will be triggered.
@@ -52,17 +49,13 @@ Example of IControllerAuth implementation:
 ```
 final class TestAuth : IControllerAuth
 {
-  import vibe.d : HTTPServerRequest;
-
   public:
   final:
-  AuthStatus isAuthenticated(HTTPServerRequest request)
+  AuthStatus isAuthenticated(HttpClient client)
   {
-    import myapp.cookies : hasLoginCookie;
-
     return new AuthStatus(
         request,
-        hasLoginCookie(request),
+        client.cookies.has("loginCookie"),
         "Invalid username or password."
     );
   }
@@ -97,13 +90,13 @@ However authentication can easily be disabled for specific actions (Including th
   }
 
   /// Must be authenticated to access this
-  @HttpAction(HTTPMethod.GET) Status test()
+  @HttpAction(HttpGet) Status test()
   {
     return jsonString(q{{ "success": true }});
   }
 
   /// Can be accessed without authentication
-  @HttpDisableAuth @HttpAction(HTTPMethod.GET) Status test2()
+  @HttpDisableAuth @HttpAction(HttpGet) Status test2()
   {
     return jsonString(q{{ "success": true }});
   }
@@ -115,11 +108,12 @@ ACL can be implemented easily in Diamond with a user-friendly API.
 
 It's recommended to setup your roles and permissions in the *onApplicationStart()* function located in your websetting class.
 
-You must import *diamond.authentication* to be able to use the ACL.
+You must import *diamond.authentication* to be able to use the ACL outside of controllers.
 
 To create a role you must use the *addRole()* function.
 
 Example:
+
 ```
 auto guest = addRole("guest");
 auto user = addRole("user");
@@ -184,7 +178,7 @@ The function must return a role which is the role set when the token is valid.
 Token validation can differ from implementation, but generally a database look-up can be used.
 
 ```
-Role validateToken(string token, HTTPServerRequest request, HTTPServerResponse response)
+Role validateToken(string token, HttpClient client)
 {
   return tokenIsValidInDatabase(token) ? getRole("user") : getRole("guest");
 }
@@ -207,7 +201,7 @@ The function must return a role which is the role set when the token is valid.
 Token invalidation can differ from implementation, but generally you want to delete it from the database.
 
 ```
-void invalidateToken(string token, HTTPServerRequest request, HTTPServerResponse response)
+void invalidateToken(string token, HttpClient client)
 {
   deleteTokenFromDatabase(token);
 }
@@ -230,7 +224,7 @@ The function must return a string that is equivalent to the token.
 Token setters can differ from implementation, but generally you want to create a unique token and store it in the database. The token is used to identify the logged in user as well authenticate that the user is in fact logged in.
 
 ```
-string setToken(HTTPServerRequest request, HTTPServerResponse response)
+string setToken(HttpClient client)
 {
   auto token = generateAuthToken();
   insertTokenToDatabase(token);
@@ -241,19 +235,21 @@ string setToken(HTTPServerRequest request, HTTPServerResponse response)
 
 To login you simply call the *login()* function and to logout you call the *logout()* function.
 
+They can be accessed from *HttpClient* or with their raw versions in the *diamond.authentication* package.
+
 Login:
 
 ```
 long loginTimeInMinutes = 99999;
 auto userRole = getRole("user");
 
-login(view.httpRequest, view.httpResponse, loginTimeinMinutes, userRole);
+client.login(loginTimeinMinutes, userRole);
 ```
 
 Logout:
 
 ```
-logout(view.httpRequest, view.httpResponse);
+client.logout();
 ```
 
 You don't need to worry about cookies, sessions etc. it's all done in the background by Diamond.
@@ -261,9 +257,7 @@ You don't need to worry about cookies, sessions etc. it's all done in the backgr
 When using ACL it's preferred to check if a user is logged in by checking their role.
 
 ```
-auto userRole = getRole(view.httpRequest);
-
-if (userRole.name == "user")
+if (client.role.name == "user")
 {
     // Logged in as a user ...
 }
@@ -287,7 +281,7 @@ The default permissions are as following:
 Example: (To create a 100% valid REST API. Since *PUT* should write and update.)
 
 ```
-requirePermissionMethod(HTTPMethod.PUT, PermissionType.writeAccess);
+requirePermissionMethod(HttpMethod.PUT, PermissionType.writeAccess);
 ```
 
 ## Additional Security
