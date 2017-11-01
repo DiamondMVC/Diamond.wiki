@@ -214,7 +214,7 @@ class DiamondWebSettings : WebSettings
   {
     import std.string : format;
 
-    response.bodyWriter.write(format("The path '%s' wasn't found.'", client.path));
+    client.responseStream.write(format("The path '%s' wasn't found.'", client.path));
   }
 
   override void onStaticFile(HttpClient client)
