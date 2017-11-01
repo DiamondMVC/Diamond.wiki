@@ -46,9 +46,9 @@ Note: Instead of using params, you can use query strings.
 
 *mapMandatory* maps a mandatory action.
 
-* void mapAction(HTTPMethod method, string action, Action fun);
-* void mapAction(HTTPMethod method, string action, Status delegate() d);
-* void mapAction(HTTPMethod method, string action, Status function() f);
+* void mapAction(HttpMethod method, string action, Action fun);
+* void mapAction(HttpMethod method, string action, Status delegate() d);
+* void mapAction(HttpMethod method, string action, Status function() f);
 
 *mapAction*  will map an action to a method and an action name.
 
@@ -81,9 +81,9 @@ In this case *defaultAction* will be used to tell the user he needs to specify a
 # 6. getData
 
 ```
-@HttpAction(HTTPMethod.GET) Status getData()
+@HttpAction(HttpGet) Status getData()
 {
-    auto id = view.route.get!int(0); // The first parameter is the id
+    auto id = this.getByIndex!int(0); // The first parameter is the id
 
     auto data = Database.getData(id); // Gets data from the id
 
@@ -96,11 +96,11 @@ In this case *defaultAction* will be used to tell the user he needs to specify a
 # 7. saveData
 
 ```
-@HttpAction(HTTPMethod.POST) Status saveData()
+@HttpAction(HttpPost) Status saveData()
 {
-    auto id = view.route.get!int(0); // The first parameter is the id
+    auto id = this.getByIndex!int(0); // The first parameter is the id
 
-    Database.saveData(id, view.request.json); // Saves the json data to the specified id.
+    Database.saveData(id, view.client.json); // Saves the json data to the specified id.
 		
     // Returns a json response with a boolean set as true for success
     return jsonString(q{{
@@ -117,11 +117,13 @@ For webapis you don't need to specify view to retrieve params, request, response
 
 You can redirect to a specific url directly from a controller. However you must either return directly during the redirect call or manually return with *Status.end* afterwards. The redirect call already returns *Staus.end* to you.
 
+If you need to process something afterwards then you can use *HttpClient.redirect()*. The instance of *HttpClient* can be accessed with the view's *client* property.
+
 Example:
 ```
 Status someCall()
 {
-    if (!isLoggedIn(view.request))
+    if (!isLoggedIn(client))
     {
         return redirectTo("/login");
     }
@@ -143,7 +145,7 @@ The route also supports wildcards which will accept anything. Wildcards are spec
 ### Example routes:
 
 ```
-@HttpAction(HTTPMethod.GET, "/product/{uint:productId}/") Status getProduct()
+@HttpAction(HttpGet, "/product/{uint:productId}/") Status getProduct()
 {
     auto productId = get!uint("productId");
     auto product = getProductFromDatabase(productId);
@@ -153,18 +155,18 @@ The route also supports wildcards which will accept anything. Wildcards are spec
 ```
 
 ```
-@HttpAction(HTTPMethod.PUT, "/product/{uint:productId}/") Status insertOrUpdateProduct()
+@HttpAction(HttpPut, "/product/{uint:productId}/") Status insertOrUpdateProduct()
 {
     auto productId = get!uint("productId"); // If the id is 0 then we'll insert, else we'll update.
 
-    insertProductToDatabase(productId, view.httpRequest.json); // Normally you'll want to deserialize the json
+    insertProductToDatabase(productId, view.client.json); // Normally you'll want to deserialize the json
 
     return jsonString(q{{ "success": true }});
 }
 ```
 
 ```
-@HttpAction(HTTPMethod.DELETE, "/product/{uint:productId}/") Status deleteProduct()
+@HttpAction(HttpDelete, "/product/{uint:productId}/") Status deleteProduct()
 {
     auto productId = get!uint("productId");
 
