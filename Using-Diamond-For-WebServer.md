@@ -45,7 +45,7 @@ Explanations of them are right below.
     "homepage": "https://github.com/DiamondMVC/Diamond-Template-WebServer",
     "dependencies": {
         "vibe-d": "~>0.8.1",
-        "diamond": "~>2.3.1"
+        "diamond": "~>2.4.2"
     },
     "versions": ["VibeDefaultMain", "Diamond_Debug", "Diamond_WebServer"],
     "sourcePaths": ["core", "models", "controllers"],
@@ -201,6 +201,8 @@ class DiamondWebSettings : WebSettings
 {
   import vibe.d : HTTPServerRequest, HTTPServerResponse, HTTPServerErrorInfo;
 
+  import diamond.http;
+
   private:
   this()
   {
@@ -212,12 +214,12 @@ class DiamondWebSettings : WebSettings
   {
   }
 
-  override bool onBeforeRequest(HTTPServerRequest request, HTTPServerResponse response)
+  override bool onBeforeRequest(HttpClient client)
   {
     return true;
   }
 
-  override void onAfterRequest(HTTPServerRequest request, HTTPServerResponse response)
+  override void onAfterRequest(HttpClient client)
   {
 
   }
@@ -225,19 +227,17 @@ class DiamondWebSettings : WebSettings
   override void onHttpError(Throwable thrownError, HTTPServerRequest request,
     HTTPServerResponse response, HTTPServerErrorInfo error)
   {
-    import std.conv : to;
-
-    response.bodyWriter.write(to!string(thrownError));
+    response.bodyWriter.write(thrownError.toString());
   }
 
-  override void onNotFound(HTTPServerRequest request, HTTPServerResponse response)
+  override void onNotFound(HttpClient client)
   {
     import std.string : format;
 
-    response.bodyWriter.write(format("The path '%s' wasn't found.'", request.path));
+    client.responseStream.write(format("The path '%s' wasn't found.'", client.path));
   }
 
-  override void onStaticFile(HTTPServerRequest request, HTTPServerResponse response)
+  override void onStaticFile(HttpClient client)
   {
 
   }
@@ -312,7 +312,7 @@ The public folder is the folder where static files are placed. Static files are 
   placeHolders:
     [
 	  "title": "Home"
-	]
+    ]
 ]
 
 <p>Hello Diamond!</p>
@@ -334,6 +334,10 @@ Each member must be separated by a line of "---"
 *route* is the name of the route to use for the view.
 
 *placeHolders* is an associative array of place-holders. It supports the full associative array syntax in D as it translates it directly as such.
+
+*controllerUseBaseView* can be used to pass the base-view class to the controller, instead of the view's own class. It's useful for generic controllers used by many views.
+
+*cache* can be used to enable caching for the view. This requires caching to be enabled for the web application.
 
 # Building
 
